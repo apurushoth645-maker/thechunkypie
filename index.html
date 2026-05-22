@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Chunky Pie – Premium Brownies, Chennai</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --choc:#2C1A0E;
+  --choc2:#3D2314;
+  --choc3:#5C3317;
+  --gold:#C9A84C;
+  --gold2:#E8C96A;
+  --gold3:#F5DFA0;
+  --cream:#F7F0E6;
+  --beige:#EDE0CC;
+  --beige2:#D9C4A0;
+  --white:#FFFDF8;
+  --text-dark:#1A0E07;
+  --text-mid:#4A2E18;
+  --text-light:#8B6547;
+  --shadow: 0 8px 40px rgba(44,26,14,0.18);
+  --shadow-gold: 0 4px 24px rgba(201,168,76,0.25);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--choc);
+  color:var(--cream);
+  overflow-x:hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--choc2);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+
+/* ── FLOATING CHOC PARTICLES ── */
+.choc-particle{
+  position:fixed;pointer-events:none;z-index:0;
+  font-size:1.4rem;opacity:0.07;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(110vh) rotate(0deg);opacity:0;}
+  10%{opacity:0.07;}
+  90%{opacity:0.07;}
+  100%{transform:translateY(-10vh) rotate(360deg);opacity:0;}
+}
+
+/* ── NAVBAR ── */
+#navbar{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  padding:1rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.4s ease;
+  background:transparent;
+}
+#navbar.scrolled{
+  background:rgba(44,26,14,0.97);
+  backdrop-filter:blur(12px);
+  padding:0.7rem 2rem;
+  box-shadow:0 4px 30px rgba(0,0,0,0.4);
+  border-bottom:1px solid rgba(201,168,76,0.2);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:0.8rem;
+  text-decoration:none;
+}
+.nav-logo img{
+  height:52px;width:52px;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  object-fit:cover;
+  box-shadow:0 0 18px rgba(201,168,76,0.4);
+}
+.nav-logo-text{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;font-weight:700;
+  color:var(--gold2);
+  line-height:1.1;
+}
+.nav-logo-sub{font-size:0.7rem;color:var(--beige2);letter-spacing:3px;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none;}
+.nav-links a{
+  color:var(--cream);text-decoration:none;
+  font-size:0.9rem;font-weight:500;letter-spacing:0.5px;
+  transition:color 0.3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;
+  background:var(--gold);transition:width 0.3s;
+}
+.nav-links a:hover{color:var(--gold2);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--choc)!important;
+  padding:0.5rem 1.3rem;border-radius:30px;
+  font-weight:600!important;
+  box-shadow:0 4px 16px rgba(201,168,76,0.35);
+  transition:transform 0.2s,box-shadow 0.2s!important;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(201,168,76,0.5)!important;}
+.nav-cta::after{display:none!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--cream);transition:all 0.3s;border-radius:2px;}
+
+/* ── HERO SLIDER ── */
+#hero{position:relative;height:100vh;min-height:600px;overflow:hidden;}
+.slides-wrapper{display:flex;height:100%;transition:transform 0.9s cubic-bezier(0.77,0,0.18,1);}
+.slide{
+  min-width:100%;height:100%;position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.slide-bg{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  transition:transform 8s ease;
+}
+.slide:hover .slide-bg{transform:scale(1.04);}
+.slide-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(44,26,14,0.88) 0%,rgba(44,26,14,0.5) 60%,rgba(44,26,14,0.2) 100%);
+}
+.slide-content{
+  position:relative;z-index:2;
+  max-width:700px;padding:2rem;
+  text-align:left;
+}
+.slide-badge{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--choc);
+  font-size:0.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  padding:0.4rem 1rem;border-radius:30px;margin-bottom:1.2rem;
+}
+.slide-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.5rem,6vw,5rem);
+  font-weight:900;line-height:1.05;
+  color:var(--white);margin-bottom:1rem;
+}
+.slide-title span{color:var(--gold2);font-style:italic;}
+.slide-desc{
+  font-size:1.05rem;color:var(--beige);
+  max-width:520px;line-height:1.7;margin-bottom:2rem;
+}
+.slide-btn{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--choc);
+  padding:0.85rem 2.2rem;border-radius:50px;
+  font-weight:700;font-size:0.95rem;letter-spacing:0.5px;
+  text-decoration:none;
+  box-shadow:0 6px 28px rgba(201,168,76,0.45);
+  transition:all 0.3s;
+}
+.slide-btn:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(201,168,76,0.6);}
+.slide-btn i{font-size:1.1rem;}
+/* slide backgrounds using CSS gradients (user will replace with actual banner images) */
+.slide-1 .slide-bg{background:linear-gradient(135deg,#1a0a04 0%,#3D2314 40%,#5C3317 70%,#2C1A0E 100%);}
+.slide-2 .slide-bg{background:linear-gradient(135deg,#0d0703 0%,#2C1A0E 40%,#4a2a10 70%,#1a0e07 100%);}
+.slide-3 .slide-bg{background:linear-gradient(135deg,#200d05 0%,#3D2314 50%,#291408 100%);}
+/* Decorative choc drip shapes on slides */
+.slide-deco{
+  position:absolute;right:-40px;top:50%;transform:translateY(-50%);
+  width:380px;height:380px;
+  background:radial-gradient(circle,rgba(201,168,76,0.12) 0%,transparent 70%);
+  border-radius:50%;
+  animation:pulse 4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:translateY(-50%) scale(1);}50%{transform:translateY(-50%) scale(1.08);}}
+
+.hero-controls{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:1rem;z-index:10;
+}
+.hero-dot{
+  width:30px;height:3px;border-radius:2px;
+  background:rgba(255,255,255,0.3);cursor:pointer;
+  transition:all 0.3s;
+}
+.hero-dot.active{background:var(--gold);width:60px;}
+.hero-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(201,168,76,0.15);
+  border:1px solid rgba(201,168,76,0.4);
+  color:var(--gold2);width:50px;height:50px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;z-index:10;
+  font-size:1.1rem;
+  transition:all 0.3s;backdrop-filter:blur(6px);
+}
+.hero-arrow:hover{background:var(--gold);color:var(--choc);}
+.hero-prev{left:1.5rem;}
+.hero-next{right:1.5rem;}
+.scroll-hint{
+  position:absolute;bottom:1.5rem;right:2rem;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:rgba(255,255,255,0.4);font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;
+}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollAnim 2s ease-in-out infinite;}
+@keyframes scrollAnim{0%,100%{opacity:0.4;transform:scaleY(1);}50%{opacity:1;transform:scaleY(1.2);}}
+
+/* ── SECTION BASE ── */
+section{position:relative;z-index:1;}
+.section-label{
+  display:inline-block;
+  font-size:0.72rem;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:0.8rem;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3.2rem);font-weight:900;
+  color:var(--white);line-height:1.15;
+}
+.section-title span{color:var(--gold2);font-style:italic;}
+.section-divider{
+  width:60px;height:2px;
+  background:linear-gradient(to right,var(--gold),transparent);
+  margin:1.2rem 0 2rem;
+}
+.section-divider.center{margin:1.2rem auto 2rem;}
+
+/* ── MARQUEE STRIP ── */
+.marquee-strip{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  padding:0.85rem 0;overflow:hidden;
+}
+.marquee-inner{
+  display:flex;gap:3rem;white-space:nowrap;
+  animation:marquee 20s linear infinite;
+}
+.marquee-inner span{
+  color:var(--choc);font-size:0.82rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.marquee-inner span i{font-size:0.9rem;}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── ABOUT ── */
+#about{
+  padding:7rem 2rem;
+  background:linear-gradient(160deg,var(--choc2) 0%,var(--choc) 100%);
+}
+.about-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+}
+.about-img-wrap{position:relative;}
+.about-img-box{
+  width:100%;aspect-ratio:4/5;
+  border-radius:12px;overflow:hidden;
+  background:linear-gradient(135deg,var(--choc3),var(--choc2));
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(201,168,76,0.2);
+  font-size:8rem;
+  box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+.about-badge{
+  position:absolute;bottom:-20px;right:-20px;
+  width:120px;height:120px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 8px 32px rgba(201,168,76,0.4);
+  color:var(--choc);text-align:center;
+}
+.about-badge .num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;line-height:1;}
+.about-badge .lbl{font-size:0.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+.about-text p{color:var(--beige);line-height:1.85;margin-bottom:1.2rem;font-size:1rem;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2rem;}
+.about-stat{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(201,168,76,0.15);
+  border-radius:10px;padding:1.2rem;
+}
+.about-stat .val{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:900;color:var(--gold2);
+}
+.about-stat .lbl{font-size:0.8rem;color:var(--beige2);margin-top:2px;}
+
+/* ── PRODUCTS ── */
+#products{
+  padding:7rem 2rem;
+  background:var(--choc);
+}
+.products-header{text-align:center;margin-bottom:4rem;}
+.products-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;
+}
+.product-card{
+  background:linear-gradient(160deg,var(--choc2),var(--choc3));
+  border:1px solid rgba(201,168,76,0.12);
+  border-radius:16px;overflow:hidden;
+  transition:all 0.4s ease;
+  cursor:pointer;position:relative;
+}
+.product-card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(201,168,76,0.4);
+  box-shadow:0 20px 60px rgba(0,0,0,0.4),0 0 0 1px rgba(201,168,76,0.2);
+}
+.product-img{
+  height:220px;
+  background:linear-gradient(135deg,var(--choc3),#4a1e08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:5rem;position:relative;overflow:hidden;
+  transition:all 0.4s;
+}
+.product-card:hover .product-img{font-size:5.8rem;}
+.product-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,var(--choc2) 0%,transparent 50%);
+}
+.bestseller-badge{
+  position:absolute;top:1rem;right:1rem;z-index:2;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--choc);
+  font-size:0.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:0.35rem 0.8rem;border-radius:20px;
+  display:flex;align-items:center;gap:4px;
+}
+.product-body{padding:1.5rem;}
+.product-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:0.5rem;
+}
+.product-desc{font-size:0.88rem;color:var(--beige2);line-height:1.6;margin-bottom:1.2rem;}
+.product-tags{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.product-tag{
+  background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);
+  color:var(--gold3);font-size:0.72rem;font-weight:500;letter-spacing:1px;
+  padding:0.25rem 0.7rem;border-radius:20px;
+}
+.product-order-btn{
+  display:block;margin-top:1.2rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--choc);text-align:center;
+  padding:0.75rem;border-radius:10px;
+  font-weight:700;font-size:0.88rem;text-decoration:none;
+  transition:all 0.3s;box-shadow:0 4px 16px rgba(201,168,76,0.25);
+}
+.product-order-btn:hover{box-shadow:0 8px 28px rgba(201,168,76,0.45);transform:translateY(-2px);}
+.product-order-btn i{margin-right:6px;}
+
+/* ── WHY CHOOSE ── */
+#why{
+  padding:7rem 2rem;
+  background:linear-gradient(160deg,var(--choc3) 0%,var(--choc2) 100%);
+}
+.why-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+}
+.why-features{display:grid;gap:1.5rem;}
+.why-card{
+  display:flex;align-items:flex-start;gap:1.2rem;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(201,168,76,0.1);
+  border-radius:12px;padding:1.4rem;
+  transition:all 0.3s;
+}
+.why-card:hover{
+  background:rgba(201,168,76,0.06);
+  border-color:rgba(201,168,76,0.3);
+  transform:translateX(8px);
+}
+.why-icon{
+  min-width:52px;height:52px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(201,168,76,0.2),rgba(201,168,76,0.05));
+  border:1px solid rgba(201,168,76,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+}
+.why-card-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:0.4rem;}
+.why-card-desc{font-size:0.88rem;color:var(--beige2);line-height:1.6;}
+.why-visual{
+  background:linear-gradient(135deg,var(--choc2),var(--choc));
+  border:1px solid rgba(201,168,76,0.15);
+  border-radius:16px;padding:3rem 2rem;text-align:center;
+  box-shadow:var(--shadow);
+}
+.why-visual-icon{font-size:6rem;margin-bottom:1.5rem;display:block;}
+.why-visual h3{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold2);margin-bottom:0.8rem;}
+.why-visual p{color:var(--beige);font-size:0.95rem;line-height:1.7;margin-bottom:1.5rem;}
+.bulk-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--choc);padding:0.7rem 1.5rem;border-radius:30px;
+  font-weight:700;font-size:0.88rem;
+}
+
+/* ── GALLERY ── */
+#gallery{
+  padding:7rem 2rem;
+  background:var(--choc);
+}
+.gallery-header{text-align:center;margin-bottom:4rem;}
+.gallery-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(2,220px);
+  gap:1rem;
+}
+.gallery-item{
+  border-radius:12px;overflow:hidden;
+  background:linear-gradient(135deg,var(--choc2),var(--choc3));
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;
+  border:1px solid rgba(201,168,76,0.1);
+  cursor:pointer;position:relative;
+  transition:all 0.4s;
+}
+.gallery-item:hover{border-color:rgba(201,168,76,0.4);transform:scale(1.02);z-index:2;}
+.gallery-item.tall{grid-row:span 2;}
+.gallery-item.wide{grid-column:span 2;}
+.gallery-item-overlay{
+  position:absolute;inset:0;
+  background:rgba(201,168,76,0.15);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity 0.3s;
+  font-size:2rem;color:var(--gold);
+}
+.gallery-item:hover .gallery-item-overlay{opacity:1;}
+.gallery-note{text-align:center;margin-top:2rem;color:var(--beige2);font-size:0.9rem;font-style:italic;}
+
+/* ── TESTIMONIALS ── */
+#reviews{
+  padding:7rem 2rem;
+  background:linear-gradient(160deg,var(--choc2) 0%,var(--choc) 100%);
+}
+.reviews-header{text-align:center;margin-bottom:4rem;}
+.testimonials-slider{max-width:900px;margin:0 auto;position:relative;overflow:hidden;}
+.testimonials-track{display:flex;transition:transform 0.6s cubic-bezier(0.77,0,0.18,1);}
+.testimonial-card{
+  min-width:100%;
+  background:linear-gradient(160deg,var(--choc3),var(--choc2));
+  border:1px solid rgba(201,168,76,0.15);
+  border-radius:20px;padding:3rem;
+  text-align:center;
+}
+.t-stars{color:var(--gold);font-size:1.2rem;margin-bottom:1.5rem;letter-spacing:4px;}
+.t-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-style:italic;
+  color:var(--cream);line-height:1.7;margin-bottom:2rem;
+}
+.t-quote::before,.t-quote::after{content:'"';color:var(--gold);font-size:2rem;line-height:0;vertical-align:-0.5rem;}
+.t-author{display:flex;align-items:center;justify-content:center;gap:1rem;}
+.t-avatar{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:1.1rem;color:var(--choc);
+}
+.t-name{font-weight:600;color:var(--white);}
+.t-loc{font-size:0.82rem;color:var(--beige2);}
+.t-controls{display:flex;justify-content:center;align-items:center;gap:1rem;margin-top:2rem;}
+.t-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.2);cursor:pointer;transition:all 0.3s;}
+.t-dot.active{background:var(--gold);transform:scale(1.3);}
+.t-btn{
+  background:transparent;border:1px solid rgba(201,168,76,0.3);
+  color:var(--gold2);width:40px;height:40px;border-radius:50%;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all 0.3s;font-size:0.9rem;
+}
+.t-btn:hover{background:var(--gold);color:var(--choc);border-color:var(--gold);}
+
+/* ── ORDER CTA ── */
+#order-cta{
+  padding:7rem 2rem;
+  background:linear-gradient(135deg,var(--choc3) 0%,var(--choc2) 50%,var(--choc) 100%);
+  text-align:center;position:relative;overflow:hidden;
+}
+#order-cta::before{
+  content:'';position:absolute;top:-50%;left:-50%;
+  width:200%;height:200%;
+  background:radial-gradient(ellipse at center,rgba(201,168,76,0.08) 0%,transparent 60%);
+}
+.cta-content{position:relative;z-index:2;max-width:700px;margin:0 auto;}
+.cta-emoji{font-size:4rem;margin-bottom:1rem;display:block;}
+.cta-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3rem);font-weight:900;
+  color:var(--white);margin-bottom:1rem;
+}
+.cta-title span{color:var(--gold2);font-style:italic;}
+.cta-desc{color:var(--beige);font-size:1.05rem;line-height:1.7;margin-bottom:2.5rem;}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.7rem;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  color:white;padding:1rem 2.2rem;border-radius:50px;
+  font-weight:700;font-size:1rem;text-decoration:none;
+  box-shadow:0 6px 28px rgba(37,211,102,0.35);
+  transition:all 0.3s;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(37,211,102,0.5);}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:0.7rem;
+  background:transparent;
+  border:2px solid rgba(201,168,76,0.5);
+  color:var(--gold2);padding:1rem 2.2rem;border-radius:50px;
+  font-weight:600;font-size:1rem;text-decoration:none;
+  transition:all 0.3s;
+}
+.btn-secondary:hover{background:rgba(201,168,76,0.1);border-color:var(--gold);}
+
+/* ── FAQ ── */
+#faq{
+  padding:7rem 2rem;
+  background:var(--choc);
+}
+.faq-wrap{max-width:800px;margin:0 auto;}
+.faq-header{text-align:center;margin-bottom:4rem;}
+.faq-item{
+  border:1px solid rgba(201,168,76,0.12);
+  border-radius:12px;margin-bottom:1rem;
+  overflow:hidden;transition:border-color 0.3s;
+}
+.faq-item.open{border-color:rgba(201,168,76,0.35);}
+.faq-question{
+  width:100%;background:linear-gradient(135deg,var(--choc2),var(--choc3));
+  border:none;color:var(--white);
+  padding:1.3rem 1.5rem;text-align:left;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:1rem;font-weight:600;font-family:'DM Sans',sans-serif;
+  transition:background 0.3s;
+}
+.faq-question:hover{background:rgba(201,168,76,0.1);}
+.faq-icon{
+  color:var(--gold);font-size:0.9rem;
+  transition:transform 0.3s;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-answer{
+  background:rgba(255,255,255,0.02);
+  padding:0 1.5rem;max-height:0;overflow:hidden;
+  transition:all 0.4s ease;
+  color:var(--beige);line-height:1.75;font-size:0.95rem;
+}
+.faq-answer.open{max-height:300px;padding:1.2rem 1.5rem;}
+
+/* ── CONTACT ── */
+#contact{
+  padding:7rem 2rem;
+  background:linear-gradient(160deg,var(--choc2) 0%,var(--choc3) 100%);
+}
+.contact-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;
+}
+.contact-info h2{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:900;color:var(--white);margin-bottom:1rem;
+}
+.contact-info p{color:var(--beige);line-height:1.75;margin-bottom:2rem;font-size:0.95rem;}
+.contact-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  margin-bottom:1.5rem;
+}
+.contact-icon{
+  min-width:46px;height:46px;border-radius:10px;
+  background:linear-gradient(135deg,rgba(201,168,76,0.2),rgba(201,168,76,0.05));
+  border:1px solid rgba(201,168,76,0.2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-size:1.1rem;
+}
+.contact-detail .label{font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:2px;}
+.contact-detail .val{color:var(--cream);font-weight:500;text-decoration:none;}
+.contact-detail a{color:var(--cream);text-decoration:none;}
+.contact-detail a:hover{color:var(--gold2);}
+.social-links{display:flex;gap:1rem;margin-top:2rem;}
+.social-link{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(201,168,76,0.2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--beige2);font-size:1.1rem;
+  text-decoration:none;transition:all 0.3s;
+}
+.social-link:hover{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--choc);border-color:transparent;transform:translateY(-3px);}
+.contact-form{
+  background:linear-gradient(160deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01));
+  border:1px solid rgba(201,168,76,0.15);
+  border-radius:20px;padding:2.5rem;
+}
+.contact-form h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;color:var(--white);margin-bottom:1.5rem;
+}
+.form-group{margin-bottom:1.2rem;}
+.form-group label{
+  display:block;font-size:0.82rem;letter-spacing:1px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.5rem;font-weight:600;
+}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;background:rgba(255,255,255,0.06);
+  border:1px solid rgba(201,168,76,0.15);
+  border-radius:10px;padding:0.9rem 1rem;
+  color:var(--cream);font-family:'DM Sans',sans-serif;font-size:0.95rem;
+  transition:all 0.3s;outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:rgba(201,168,76,0.5);
+  background:rgba(201,168,76,0.05);
+}
+.form-group select option{background:var(--choc2);color:var(--cream);}
+.form-group textarea{resize:vertical;min-height:120px;}
+.form-submit{
+  width:100%;padding:1rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border:none;border-radius:10px;
+  color:var(--choc);font-weight:700;font-size:1rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:0.6rem;
+  transition:all 0.3s;font-family:'DM Sans',sans-serif;
+  box-shadow:0 6px 24px rgba(201,168,76,0.3);
+}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(201,168,76,0.5);}
+
+/* ── FOOTER ── */
+footer{
+  background:linear-gradient(160deg,#150900,var(--choc2));
+  padding:4rem 2rem 2rem;
+  border-top:1px solid rgba(201,168,76,0.15);
+}
+.footer-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;margin-bottom:3rem;
+}
+.footer-brand .nav-logo{margin-bottom:1rem;display:inline-flex;}
+.footer-desc{color:var(--beige2);font-size:0.9rem;line-height:1.7;max-width:280px;}
+.footer-col h4{
+  font-family:'Playfair Display',serif;
+  color:var(--gold2);font-size:1rem;margin-bottom:1.2rem;
+}
+.footer-links{list-style:none;}
+.footer-links li{margin-bottom:0.6rem;}
+.footer-links a{
+  color:var(--beige2);text-decoration:none;font-size:0.9rem;
+  transition:color 0.3s;
+}
+.footer-links a:hover{color:var(--gold2);}
+.footer-bottom{
+  max-width:1100px;margin:0 auto;
+  border-top:1px solid rgba(201,168,76,0.1);
+  padding-top:2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-copy{color:var(--beige2);font-size:0.82rem;}
+.footer-credit{
+  color:var(--beige2);font-size:0.82rem;
+  display:flex;align-items:center;gap:0.4rem;
+}
+.footer-credit a{color:var(--gold);text-decoration:none;}
+.footer-credit a:hover{color:var(--gold2);}
+
+/* ── ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:all 0.7s ease;}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(40px);transition:all 0.7s ease;}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  .nav-links{display:none;flex-direction:column;position:fixed;top:0;right:-100%;width:75%;height:100vh;background:rgba(30,14,5,0.98);backdrop-filter:blur(20px);padding:5rem 2rem 2rem;gap:1.5rem;transition:right 0.4s ease;border-left:1px solid rgba(201,168,76,0.2);}
+  .nav-links.open{right:0;}
+  .hamburger{display:flex;}
+  .about-grid,.why-grid,.contact-grid{grid-template-columns:1fr;}
+  .about-img-wrap{max-width:300px;margin:0 auto;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto;}
+  .gallery-item.tall{grid-row:span 1;}
+  .gallery-item.wide{grid-column:span 1;}
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .hero-prev,.hero-next{display:none;}
+  .slide-content{text-align:center;}
+  .slide-deco{display:none;}
+  .cta-btns{flex-direction:column;align-items:center;}
+}
+@media(max-width:480px){
+  .products-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .about-stats{grid-template-columns:1fr 1fr;}
+}
+
+/* ── FLOATING WHATSAPP ── */
+.wa-float{
+  position:fixed;bottom:2rem;right:2rem;z-index:999;
+  width:58px;height:58px;border-radius:50%;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-size:1.6rem;text-decoration:none;
+  box-shadow:0 6px 28px rgba(37,211,102,0.5);
+  animation:waPulse 2.5s ease-in-out infinite;
+  transition:transform 0.3s;
+}
+.wa-float:hover{transform:scale(1.1);}
+@keyframes waPulse{0%,100%{box-shadow:0 6px 28px rgba(37,211,102,0.5);}50%{box-shadow:0 6px 40px rgba(37,211,102,0.8),0 0 0 8px rgba(37,211,102,0.1);}}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:6rem;right:2rem;z-index:9999;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--choc);padding:0.8rem 1.4rem;border-radius:10px;
+  font-weight:700;font-size:0.9rem;
+  transform:translateY(20px);opacity:0;
+  transition:all 0.4s;pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+</style>
+</head>
+<body>
+
+<!-- Floating Chocolate Particles -->
+<div id="particles"></div>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/919884601614?text=Hi%2C%20I%27m%20interested%20in%20ordering%20brownies%20from%20The%20Chunky%20Pie%21" class="wa-float" target="_blank" title="Order on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<!-- Toast -->
+<div class="toast" id="toast">🍫 Message sent! We'll reach out soon.</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <img src="logo.jpg" alt="The Chunky Pie Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+    <div style="display:none;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));align-items:center;justify-content:center;font-size:1.5rem;border:2px solid var(--gold);">🍫</div>
+    <div>
+      <div class="nav-logo-text">The Chunky Pie</div>
+      <div class="nav-logo-sub">Premium Brownies</div>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Brownies</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://wa.me/919884601614?text=Hi%2C%20I%27d%20like%20to%20order%20brownies!" class="nav-cta" target="_blank"><i class="fab fa-whatsapp"></i> Order Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO SLIDER
+════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- SLIDE 1 — Banner 1 -->
+    <div class="slide slide-1">
+      <div class="slide-bg" id="bg0"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-deco"></div>
+      <div class="slide-content">
+        <span class="slide-badge">✦ Chennai's Finest Brownies</span>
+        <h1 class="slide-title">Where Every Bite Is <span>Pure Indulgence</span></h1>
+        <p class="slide-desc">Handcrafted with the finest Belgian chocolate, baked fresh in small batches — because you deserve more than ordinary.</p>
+        <a href="https://wa.me/919884601614?text=Hi%2C%20I%27d%20like%20to%20order%20brownies!" class="slide-btn" target="_blank"><i class="fab fa-whatsapp"></i> Order Now on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 — Banner 2 -->
+    <div class="slide slide-2">
+      <div class="slide-bg" id="bg1"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-deco"></div>
+      <div class="slide-content">
+        <span class="slide-badge">✦ Bulk & Corporate Orders</span>
+        <h1 class="slide-title">Make Your <span>Events</span> Unforgettable</h1>
+        <p class="slide-desc">Corporate gifting, weddings, birthdays & bulk orders welcome. We even print your logo on the packaging — a touch of luxury for your brand.</p>
+        <a href="#contact" class="slide-btn"><i class="fas fa-box-open"></i> Enquire About Bulk Orders</a>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 — Banner 3 -->
+    <div class="slide slide-3">
+      <div class="slide-bg" id="bg2"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-deco"></div>
+      <div class="slide-content">
+        <span class="slide-badge">✦ Delivered All Across Chennai</span>
+        <h1 class="slide-title">Happiness <span>Delivered</span> to Your Doorstep</h1>
+        <p class="slide-desc">From classic fudge to indulgent Nutella, discover a world of brownie craftsmanship — available across Chennai for retail & wholesale.</p>
+        <a href="#products" class="slide-btn"><i class="fas fa-cookie-bite"></i> Explore Our Brownies</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Arrows -->
+  <button class="hero-arrow hero-prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+  <button class="hero-arrow hero-next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+
+  <!-- Dots -->
+  <div class="hero-controls">
+    <div class="hero-dot active" onclick="goToSlide(0)"></div>
+    <div class="hero-dot" onclick="goToSlide(1)"></div>
+    <div class="hero-dot" onclick="goToSlide(2)"></div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint"><span>SCROLL</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="marquee-strip">
+  <div class="marquee-inner" id="marqueeInner">
+    <span><i class="fas fa-cookie-bite"></i> Classic Choco</span>
+    <span><i class="fas fa-star"></i> Bestselling Brownies</span>
+    <span><i class="fas fa-box"></i> Bulk Orders Welcome</span>
+    <span><i class="fas fa-tag"></i> Custom Logo Packaging</span>
+    <span><i class="fas fa-map-marker-alt"></i> All Over Chennai</span>
+    <span><i class="fas fa-heart"></i> Made With Love</span>
+    <span><i class="fas fa-gift"></i> Corporate Gifting</span>
+    <span><i class="fas fa-cookie-bite"></i> Nutella Brownie</span>
+    <span><i class="fas fa-star"></i> Premium Quality</span>
+    <span><i class="fas fa-box"></i> Retail & Wholesale</span>
+    <span><i class="fas fa-cookie-bite"></i> Classic Choco</span>
+    <span><i class="fas fa-star"></i> Bestselling Brownies</span>
+    <span><i class="fas fa-box"></i> Bulk Orders Welcome</span>
+    <span><i class="fas fa-tag"></i> Custom Logo Packaging</span>
+    <span><i class="fas fa-map-marker-alt"></i> All Over Chennai</span>
+    <span><i class="fas fa-heart"></i> Made With Love</span>
+    <span><i class="fas fa-gift"></i> Corporate Gifting</span>
+    <span><i class="fas fa-cookie-bite"></i> Nutella Brownie</span>
+    <span><i class="fas fa-star"></i> Premium Quality</span>
+    <span><i class="fas fa-box"></i> Retail & Wholesale</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal-left">
+      <div class="about-img-box">🍫</div>
+      <div class="about-badge">
+        <span class="num">100%</span>
+        <span class="lbl">Premium Ingredients</span>
+      </div>
+    </div>
+    <div class="about-text reveal-right">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">The Chunky Pie — <span>Born from Passion</span></h2>
+      <div class="section-divider"></div>
+      <p>The Chunky Pie was born out of a simple, irresistible obsession — the perfect brownie. We believe a great brownie should have a crackling top, a fudgy center, and enough chocolate to make your eyes close involuntarily on the first bite.</p>
+      <p>Based in Chennai and delivering across the city, we craft each batch with premium Belgian chocolate, hand-picked ingredients, and relentless attention to texture and flavour. Whether you're ordering a single box for yourself or hundreds for a corporate event — every brownie gets the same love.</p>
+      <p>We also offer <strong style="color:var(--gold2);">custom logo printing</strong> on our packaging, making us the perfect partner for weddings, brand activations, corporate gifting, and more.</p>
+      <div class="about-stats">
+        <div class="about-stat"><div class="val">500+</div><div class="lbl">Happy Customers</div></div>
+        <div class="about-stat"><div class="val">8+</div><div class="lbl">Brownie Varieties</div></div>
+        <div class="about-stat"><div class="val">100%</div><div class="lbl">Handcrafted</div></div>
+        <div class="about-stat"><div class="val">Pan Chennai</div><div class="lbl">Delivery</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PRODUCTS
+════════════════════════════════════════════ -->
+<section id="products">
+  <div class="products-header reveal">
+    <span class="section-label">Our Brownies</span>
+    <h2 class="section-title">Crafted to <span>Perfection</span></h2>
+    <div class="section-divider center"></div>
+    <p style="color:var(--beige);max-width:540px;margin:0 auto;font-size:0.98rem;line-height:1.7;">Every brownie is baked fresh, packed with care, and bursting with flavour. Find your favourite — or try them all.</p>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card reveal">
+      <div class="product-img">🍫
+        <span class="bestseller-badge"><i class="fas fa-star"></i> Bestseller</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Classic Choco Brownie</div>
+        <div class="product-desc">The original. Dense, fudgy, and unapologetically chocolatey — a crackling top with a melt-in-your-mouth centre.</div>
+        <div class="product-tags"><span class="product-tag">Fudgy</span><span class="product-tag">Classic</span><span class="product-tag">Rich</span></div>
+        <a href="https://wa.me/919884601614?text=Hi%2C%20I'd%20like%20to%20order%20Classic%20Choco%20Brownies!" class="product-order-btn" target="_blank"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img">🌰</div>
+      <div class="product-body">
+        <div class="product-name">Walnut Brownie</div>
+        <div class="product-desc">Chunky roasted walnuts folded into rich chocolate batter — the perfect crunch in every heavenly bite.</div>
+        <div class="product-tags"><span class="product-tag">Crunchy</span><span class="product-tag">Nutty</span><span class="product-tag">Bold</span></div>
+        <a href="https://wa.me/919884601614?text=Hi%2C%20I'd%20like%20to%20order%20Walnut%20Brownies!" class="product-order-btn" target="_blank"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img">🍯
+        <span class="bestseller-badge"><i class="fas fa-fire"></i> Fan Fave</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Nutella Brownie</div>
+        <div class="product-desc">Swirled with generous pockets of creamy Nutella — this one's pure, unadulterated indulgence with every layer.</div>
+        <div class="product-tags"><span class="product-tag">Hazelnut</span><span class="product-tag">Gooey</span><span class="product-tag">Dreamy</span></div>
+        <a href="https://wa.me/919884601614?text=Hi%2C%20I'd%20like%20to%20order%20Nutella%20Brownies!" class="product-order-btn" target="_blank"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img">🖤</div>
+      <div class="product-body">
+        <div class="product-name">Oreo Brownie</div>
+        <div class="product-desc">Loaded Oreo cookies baked into fudgy chocolate brownie — the ultimate cookies-and-cream dream in solid form.</div>
+        <div class="product-tags"><span class="product-tag">Cookie</span><span class="product-tag">Creamy</span><span class="product-tag">Fun</span></div>
+        <a href="https://wa.me/919884601614?text=Hi%2C%20I'd%20like%20to%20order%20Oreo%20Brownies!" class="product-order-btn" target="_blank"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img">🍮</div>
+      <div class="product-body">
+        <div class="product-name">Fudge Brownie</div>
+        <div class="product-desc">Intensely soft and molten-centred — this extra-fudgy version is for those who want their brownie practically liquid.</div>
+        <div class="product-tags"><span class="product-tag">Molten</span><span class="product-tag">Intense</span><span class="product-tag">Premium</span></div>
+        <a href="https://wa.me/919884601614?text=Hi%2C%20I'd%20like%20to%20order%20Fudge%20Brownies!" class="product-order-btn" target="_blank"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img">🎁
+        <span class="bestseller-badge"><i class="fas fa-gift"></i> Best Gift</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Brownie Gift Box</div>
+        <div class="product-desc">A curated assortment of our finest brownies, beautifully boxed. Perfect for gifting, celebrations, or just treating yourself.</div>
+        <div class="product-tags"><span class="product-tag">Gifting</span><span class="product-tag">Assorted</span><span class="product-tag">Custom Logo</span></div>
+        <a href="https://wa.me/919884601614?text=Hi%2C%20I'd%20like%20to%20order%20a%20Brownie%20Gift%20Box!" class="product-order-btn" target="_blank"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img">☕</div>
+      <div class="product-body">
+        <div class="product-name">Coffee Brownie</div>
+        <div class="product-desc">Espresso-infused dark chocolate brownie — a sophisticated kick for those who like their chocolate with a caffeine twist.</div>
+        <div class="product-tags"><span class="product-tag">Espresso</span><span class="product-tag">Dark</span><span class="product-tag">Bold</span></div>
+        <a href="https://wa.me/919884601614?text=Hi%2C%20I'd%20like%20to%20order%20Coffee%20Brownies!" class="product-order-btn" target="_blank"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img">🧀</div>
+      <div class="product-body">
+        <div class="product-name">Cream Cheese Brownie</div>
+        <div class="product-desc">Swirls of silky cream cheese through rich chocolate batter — beautifully tangy, beautifully decadent, unforgettably good.</div>
+        <div class="product-tags"><span class="product-tag">Tangy</span><span class="product-tag">Swirled</span><span class="product-tag">Unique</span></div>
+        <a href="https://wa.me/919884601614?text=Hi%2C%20I'd%20like%20to%20order%20Cream%20Cheese%20Brownies!" class="product-order-btn" target="_blank"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     WHY CHOOSE US
+════════════════════════════════════════════ -->
+<section id="why">
+  <div class="why-grid" style="max-width:1100px;margin:0 auto;">
+    <div>
+      <span class="section-label reveal">Why Choose Us</span>
+      <h2 class="section-title reveal">The Chunky Pie <span>Difference</span></h2>
+      <div class="section-divider reveal"></div>
+      <div class="why-features">
+        <div class="why-card reveal">
+          <div class="why-icon">🍫</div>
+          <div>
+            <div class="why-card-title">Premium Belgian Chocolate</div>
+            <div class="why-card-desc">We use only the finest Belgian couverture chocolate — no shortcuts, no compromises, only the best flavour.</div>
+          </div>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">🤲</div>
+          <div>
+            <div class="why-card-title">Handcrafted in Small Batches</div>
+            <div class="why-card-desc">Every batch is made by hand to ensure consistent texture, freshness, and that homemade warmth in every box.</div>
+          </div>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">🚚</div>
+          <div>
+            <div class="why-card-title">Pan-Chennai Delivery</div>
+            <div class="why-card-desc">Retail or bulk — we deliver all across Chennai so your brownies arrive fresh and beautifully packaged.</div>
+          </div>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">🏷️</div>
+          <div>
+            <div class="why-card-title">Custom Logo Packaging</div>
+            <div class="why-card-desc">Ordering in bulk? We print your brand's logo on the packaging — perfect for corporate gifts, events & weddings.</div>
+          </div>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">📦</div>
+          <div>
+            <div class="why-card-title">Retail & Wholesale Options</div>
+            <div class="why-card-desc">Whether you need one box or a thousand, we handle both retail orders and large-scale wholesale with equal care.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal-right">
+      <span class="why-visual-icon">📦</span>
+      <h3>Bulk & Corporate Orders</h3>
+      <p>Planning a corporate event, wedding favour, festive hamper, or brand activation? The Chunky Pie offers customised bulk brownie orders delivered all across Chennai — with your <strong style="color:var(--gold2);">logo printed on the packaging.</strong></p>
+      <a href="https://wa.me/919884601614?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20bulk%20orders!" class="bulk-badge" target="_blank"><i class="fab fa-whatsapp"></i> Enquire About Bulk Orders</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     GALLERY
+════════════════════════════════════════════ -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <span class="section-label">Gallery</span>
+    <h2 class="section-title">Baked to <span>Perfection</span></h2>
+    <div class="section-divider center"></div>
+    <p style="color:var(--beige);max-width:480px;margin:0 auto;font-size:0.95rem;">A glimpse of our craft — every brownie is a work of art.</p>
+  </div>
+  <div class="gallery-grid" style="max-width:1200px;margin:0 auto;">
+    <div class="gallery-item tall reveal" style="background-image:url('gallery1.jpg');background-size:cover;background-position:center;"><div class="gallery-item-overlay"><i class="fas fa-search-plus"></i></div></div>
+    <div class="gallery-item reveal" style="background-image:url('gallery2.jpg');background-size:cover;background-position:center;"><div class="gallery-item-overlay"><i class="fas fa-search-plus"></i></div></div>
+    <div class="gallery-item reveal" style="background-image:url('gallery3.jpg');background-size:cover;background-position:center;"><div class="gallery-item-overlay"><i class="fas fa-search-plus"></i></div></div>
+    <div class="gallery-item reveal" style="background-image:url('gallery4.jpg');background-size:cover;background-position:center;"><div class="gallery-item-overlay"><i class="fas fa-search-plus"></i></div></div>
+    <div class="gallery-item wide reveal" style="background-image:url('gallery5.jpg');background-size:cover;background-position:center;"><div class="gallery-item-overlay"><i class="fas fa-search-plus"></i></div></div>
+    <div class="gallery-item reveal" style="background-image:url('gallery6.jpg');background-size:cover;background-position:center;"><div class="gallery-item-overlay"><i class="fas fa-search-plus"></i></div></div>
+    <div class="gallery-item reveal" style="background-image:url('gallery7.jpg');background-size:cover;background-position:center;"><div class="gallery-item-overlay"><i class="fas fa-search-plus"></i></div></div>
+</div>
+  <p class="gallery-note reveal"> Try From Us</p>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════ -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <span class="section-label">Customer Love</span>
+    <h2 class="section-title">What Chennai <span>Says</span></h2>
+    <div class="section-divider center"></div>
+  </div>
+  <div class="testimonials-slider reveal">
+    <div class="testimonials-track" id="testimonialsTrack">
+
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">I ordered a box of Nutella brownies for my daughter's birthday and everyone at the party went absolutely crazy. The texture was perfect — fudgy in the middle, slightly crisp on the edges. We'll never order from anywhere else.</p>
+        <div class="t-author">
+          <div class="t-avatar">PR</div>
+          <div><div class="t-name">Priya R.</div><div class="t-loc">Anna Nagar, Chennai</div></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">We placed a bulk order of 200 brownie boxes for our company's client gifting this Diwali. The packaging was stunning, they printed our logo perfectly, and every single brownie was incredible. Highly, highly recommend!</p>
+        <div class="t-author">
+          <div class="t-avatar">SK</div>
+          <div><div class="t-name">Suresh K.</div><div class="t-loc">T. Nagar, Chennai</div></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">The Classic Choco Brownie from The Chunky Pie is hands down the best brownie I've had in Chennai. It's dense, rich, chocolatey — exactly what a brownie should be. Delivery was super fast and the packaging was gorgeous.</p>
+        <div class="t-author">
+          <div class="t-avatar">AM</div>
+          <div><div class="t-name">Anjali M.</div><div class="t-loc">Velachery, Chennai</div></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">Ordered the Cream Cheese Brownie on a whim and it blew my mind. The contrast between the tangy cream cheese and deep chocolate is genius. I've already ordered three more times since then — completely addicted.</p>
+        <div class="t-author">
+          <div class="t-avatar">RN</div>
+          <div><div class="t-name">Rohit N.</div><div class="t-loc">Adyar, Chennai</div></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="t-controls">
+      <button class="t-btn" onclick="prevTestimonial()"><i class="fas fa-chevron-left"></i></button>
+      <div class="t-dot active" onclick="goToTestimonial(0)"></div>
+      <div class="t-dot" onclick="goToTestimonial(1)"></div>
+      <div class="t-dot" onclick="goToTestimonial(2)"></div>
+      <div class="t-dot" onclick="goToTestimonial(3)"></div>
+      <button class="t-btn" onclick="nextTestimonial()"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ORDER CTA
+════════════════════════════════════════════ -->
+<section id="order-cta">
+  <div class="cta-content reveal">
+    <span class="cta-emoji">🍫</span>
+    <h2 class="cta-title">Ready to Indulge in Something <span>Extraordinary?</span></h2>
+    <p class="cta-desc">Whether you want a single box of your favourite brownie or a bulk order with custom packaging for your next big event — we're just a WhatsApp message away.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/919884601614?text=Hi%20The%20Chunky%20Pie%2C%20I%27d%20like%20to%20place%20an%20order!" class="btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+      <a href="#contact" class="btn-secondary"><i class="fas fa-envelope"></i> Send an Enquiry</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FAQ
+════════════════════════════════════════════ -->
+<section id="faq">
+  <div class="faq-header reveal">
+    <span class="section-label">FAQs</span>
+    <h2 class="section-title">Got <span>Questions?</span></h2>
+    <div class="section-divider center"></div>
+  </div>
+  <div class="faq-wrap">
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Do you deliver all over Chennai? <i class="fas fa-plus faq-icon"></i>
+      </button>
+      <div class="faq-answer">Yes! We deliver all across Chennai — from Anna Nagar to Velachery, Adyar to Ambattur. Just WhatsApp us your order and delivery location and we'll sort it out.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Can I place a bulk or corporate order? <i class="fas fa-plus faq-icon"></i>
+      </button>
+      <div class="faq-answer">Absolutely! We love bulk orders. Whether it's for a corporate event, wedding favour, birthday party, or festive gifting — we handle orders of any size. Just get in touch with your quantity and date, and we'll customise the order for you.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Do you print our logo on the packaging for bulk orders? <i class="fas fa-plus faq-icon"></i>
+      </button>
+      <div class="faq-answer">Yes! For bulk orders, we offer custom logo printing on the packaging — a premium touch that makes your brand stand out. Share your logo and we'll take care of the rest.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How do I order? <i class="fas fa-plus faq-icon"></i>
+      </button>
+      <div class="faq-answer">Simply click the "Order on WhatsApp" button anywhere on this page and drop us a message! Tell us which brownie you'd like, the quantity, and your delivery address — we'll handle the rest.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How far in advance should I order? <i class="fas fa-plus faq-icon"></i>
+      </button>
+      <div class="faq-answer">For retail orders, we recommend ordering at least 1 day in advance to ensure freshness. For bulk orders (50+ boxes), please allow 3–5 business days so we can prepare your order with care and get the custom packaging ready.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Do you have gluten-free or vegan options? <i class="fas fa-plus faq-icon"></i>
+      </button>
+      <div class="faq-answer">We're working on expanding our range! Please WhatsApp us and we'll let you know about our current dietary options and upcoming additions to the menu.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How long do the brownies stay fresh? <i class="fas fa-plus faq-icon"></i>
+      </button>
+      <div class="faq-answer">Our brownies stay fresh for up to 5 days at room temperature and up to 2 weeks when refrigerated. We recommend bringing them to room temperature before eating for the best fudgy texture.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal-left">
+      <span class="section-label">Get In Touch</span>
+      <h2>Let's Talk <span style="color:var(--gold2);font-style:italic;">Brownies</span></h2>
+      <div class="section-divider"></div>
+      <p>Whether you have a question about our brownies, want to place a bulk order, or just want to say hello — we'd love to hear from you. Reach out on WhatsApp for the fastest response.</p>
+
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="contact-detail">
+          <div class="label">WhatsApp / Phone</div>
+          <a href="https://wa.me/919884601614" class="val" target="_blank">+91 98846 01614</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+        <div class="contact-detail">
+          <div class="label">Instagram</div>
+          <a href="https://instagram.com/TheChunkyPies" class="val" target="_blank">@TheChunkyPies</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="contact-detail">
+          <div class="label">Delivery Area</div>
+          <div class="val">All Across Chennai</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+        <div class="contact-detail">
+          <div class="label">Response Time</div>
+          <div class="val">Usually within a few hours</div>
+        </div>
+      </div>
+
+      <div class="social-links">
+        <a href="https://instagram.com/TheChunkyPies" class="social-link" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/919884601614" class="social-link" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <div class="contact-form reveal-right">
+      <h3>Send Us a Message</h3>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="fname" placeholder="e.g. Priya Sharma"/>
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp Number</label>
+        <input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX"/>
+      </div>
+      <div class="form-group">
+        <label>Order Type</label>
+        <select id="ftype">
+          <option value="">Select order type...</option>
+          <option>Retail Order (Personal)</option>
+          <option>Bulk / Corporate Order</option>
+          <option>Wedding / Event Order</option>
+          <option>Custom Logo Packaging</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea id="fmessage" placeholder="Tell us what you'd like to order, quantity, delivery area, event date, or any questions..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:2px solid rgba(201,168,76,0.4);">🍫</div>
+        <div>
+          <div class="nav-logo-text">The Chunky Pie</div>
+          <div class="nav-logo-sub">Premium Brownies</div>
+        </div>
+      </a>
+      <p class="footer-desc">Handcrafted premium brownies delivered all across Chennai. Retail, bulk & corporate orders welcome. Custom packaging available.</p>
+      <div class="social-links" style="margin-top:1.5rem;">
+        <a href="https://instagram.com/TheChunkyPies" class="social-link" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/919884601614" class="social-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#products">Our Brownies</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Order & Contact</h4>
+      <ul class="footer-links">
+        <li><a href="https://wa.me/919884601614" target="_blank"><i class="fab fa-whatsapp"></i> +91 98846 01614</a></li>
+        <li><a href="https://instagram.com/TheChunkyPies" target="_blank"><i class="fab fa-instagram"></i> @TheChunkyPies</a></li>
+        <li><a href="#contact"><i class="fas fa-map-marker-alt"></i> All Over Chennai</a></li>
+        <li><a href="https://wa.me/919884601614?text=Hi%2C%20I'd%20like%20to%20place%20a%20bulk%20order!" target="_blank">📦 Bulk Orders</a></li>
+        <li><a href="https://wa.me/919884601614?text=Hi%2C%20I'd%20like%20to%20know%20about%20custom%20logo%20packaging!" target="_blank">🏷️ Custom Packaging</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 The Chunky Pie. All rights reserved. Made with 🍫 in Chennai.</div>
+    <div class="footer-credit">
+      Designed & Developed by
+      <a href="https://instagram.com/crownscale" target="_blank">
+        <i class="fab fa-instagram"></i> Crownscale
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── PARTICLES ── */
+(function(){
+  var emojis=['🍫','🍪','✦','◆','🌰','🍯'];
+  var c=document.getElementById('particles');
+  for(var i=0;i<18;i++){
+    var d=document.createElement('div');
+    d.className='choc-particle';
+    d.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+    d.style.left=Math.random()*100+'vw';
+    d.style.animationDuration=(12+Math.random()*18)+'s';
+    d.style.animationDelay=(Math.random()*15)+'s';
+    d.style.fontSize=(1+Math.random()*1.2)+'rem';
+    c.appendChild(d);
+  }
+})();
+
+/* ── NAVBAR SCROLL ── */
+window.addEventListener('scroll',function(){
+  var nb=document.getElementById('navbar');
+  nb.classList.toggle('scrolled',window.scrollY>60);
+});
+
+/* ── MOBILE MENU ── */
+function toggleMenu(){
+  var nl=document.getElementById('navLinks');
+  nl.classList.toggle('open');
+}
+document.getElementById('navLinks').querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click',function(){
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+/* ── HERO SLIDER ── */
+var currentSlide=0, totalSlides=3, sliderInterval;
+function updateSlider(){
+  document.getElementById('slidesWrapper').style.transform='translateX(-'+currentSlide*100+'%)';
+  document.querySelectorAll('.hero-dot').forEach(function(d,i){d.classList.toggle('active',i===currentSlide);});
+}
+function changeSlide(dir){
+  currentSlide=(currentSlide+dir+totalSlides)%totalSlides;
+  updateSlider();
+  resetSliderInterval();
+}
+function goToSlide(i){currentSlide=i;updateSlider();resetSliderInterval();}
+function resetSliderInterval(){
+  clearInterval(sliderInterval);
+  sliderInterval=setInterval(function(){changeSlide(1);},5000);
+}
+sliderInterval=setInterval(function(){changeSlide(1);},5000);
+
+/* ── TESTIMONIALS SLIDER ── */
+var currentT=0,totalT=4;
+function updateTestimonials(){
+  document.getElementById('testimonialsTrack').style.transform='translateX(-'+currentT*100+'%)';
+  document.querySelectorAll('.t-dot').forEach(function(d,i){d.classList.toggle('active',i===currentT);});
+}
+function nextTestimonial(){currentT=(currentT+1)%totalT;updateTestimonials();}
+function prevTestimonial(){currentT=(currentT-1+totalT)%totalT;updateTestimonials();}
+function goToTestimonial(i){currentT=i;updateTestimonials();}
+setInterval(nextTestimonial,6000);
+
+/* ── FAQ ── */
+function toggleFaq(btn){
+  var item=btn.parentElement;
+  var answer=item.querySelector('.faq-answer');
+  var isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(function(f){
+    f.classList.remove('open');
+    f.querySelector('.faq-answer').classList.remove('open');
+  });
+  if(!isOpen){item.classList.add('open');answer.classList.add('open');}
+}
+
+/* ── CONTACT FORM → WHATSAPP ── */
+function submitForm(){
+  var name=document.getElementById('fname').value.trim();
+  var phone=document.getElementById('fphone').value.trim();
+  var type=document.getElementById('ftype').value;
+  var msg=document.getElementById('fmessage').value.trim();
+  if(!name||!msg){alert('Please fill in your name and message!');return;}
+  var text='Hi The Chunky Pie! 🍫\n\n'
+    +'*Name:* '+name+'\n'
+    +(phone?'*Phone:* '+phone+'\n':'')
+    +(type?'*Order Type:* '+type+'\n':'')
+    +'\n*Message:*\n'+msg;
+  window.open('https://wa.me/919884601614?text='+encodeURIComponent(text),'_blank');
+  var toast=document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(function(){toast.classList.remove('show');},3500);
+}
+
+/* ── SCROLL REVEAL ── */
+var reveals=document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+var observer=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('visible');}
+  });
+},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+reveals.forEach(function(r){observer.observe(r);});
+</script>
+</body>
+</html>
